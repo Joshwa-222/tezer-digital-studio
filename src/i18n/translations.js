@@ -28,7 +28,7 @@ export const translations = {
     navWork: "ስራዎቻችን", navPricing: "ዋጋ", navContact: "ያግኙን",
     getStarted: "ፕሮጀክት ይጀምሩ", login: "የደንበኛ መግቢያ",
     heroEyebrow: "TEZER DIGITAL STUDIO · ኢትዮጵያ",
-    heroTitle: "ሀሳቦችን ወደ ዲጂታል ተሞክሮ እንቀይራለን።",
+    heroTitle: "ቀጣዩ ዲጂታል እርምጃዎ እዚህ ይጀምራል።",
     heroText: "ሀሳቦችን ወደ ግልጽና ጠቃሚ ድረ-ገጾች፣ ብራንዶች እና ሶፍትዌሮች እንቀይራለን።",
     exploreServices: "አገልግሎቶቻችንን ይመልከቱ", viewWork: "ስራዎቻችንን ይመልከቱ",
     trusted: "ለቀጣዩ እርምጃዎ የፈጠራ ቴክኖሎጂ አጋር",
