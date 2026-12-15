@@ -95,17 +95,10 @@ service cloud.firestore {
       allow update, delete: if isAdmin();
     }
 
+    // Messaging is intentionally admin-only until the conversation workflow
+    // validates participant membership server-side in a later phase.
     match /messages/{messageId} {
-      allow create: if signedIn() &&
-        request.resource.data.senderId == request.auth.uid &&
-        request.resource.data.text is string &&
-        request.resource.data.text.size() <= 5000 &&
-        request.resource.data.participantIds is list &&
-        request.resource.data.participantIds.hasAny([request.auth.uid]);
-      allow get, list: if isAdmin() || (
-        signedIn() && resource.data.participantIds.hasAny([request.auth.uid])
-      );
-      allow update, delete: if isAdmin();
+      allow read, write: if isAdmin();
     }
 
     match /settings/public {
