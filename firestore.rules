@@ -1,0 +1,126 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
+    function owns(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    function validProfile(data) {
+      return data.keys().hasOnly([
+        'uid', 'displayName', 'email', 'language', 'createdAt', 'updatedAt'
+      ]) &&
+      data.uid is string &&
+      data.displayName is string &&
+      data.displayName.size() <= 80 &&
+      data.email is string &&
+      data.language in ['en', 'am'];
+    }
+
+    match /users/{userId} {
+      allow get: if owns(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if owns(userId) &&
+        validProfile(request.resource.data) &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.email == request.auth.token.email;
+      allow update: if isAdmin() && validProfile(request.resource.data)
+        || (owns(userId) &&
+            validProfile(request.resource.data) &&
+            request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['displayName', 'language', 'updatedAt']));
+      allow delete: if isAdmin();
+    }
+
+    // Public-facing catalog: public queries must filter isPublished == true.
+    match /services/{serviceId} {
+      allow get, list: if isAdmin() || resource.data.isPublished == true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /portfolio/{projectId} {
+      allow get, list: if isAdmin() || resource.data.isPublished == true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /inquiries/{inquiryId} {
+      allow create: if signedIn() &&
+        request.resource.data.clientId == request.auth.uid &&
+        request.resource.data.status == 'new' &&
+        request.resource.data.keys().hasOnly([
+          'clientId', 'name', 'email', 'company', 'department', 'service',
+          'description', 'budget', 'deadline', 'attachmentPaths',
+          'status', 'createdAt', 'updatedAt'
+        ]);
+      allow get, list: if isAdmin() || (
+        signedIn() && resource.data.clientId == request.auth.uid
+      );
+      allow update, delete: if isAdmin();
+    }
+
+    match /projects/{projectId} {
+      allow get, list: if isAdmin() || (
+        signedIn() && resource.data.clientId == request.auth.uid
+      );
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /invoices/{invoiceId} {
+      allow get, list: if isAdmin() || (
+        signedIn() && resource.data.clientId == request.auth.uid
+      );
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /payments/{paymentId} {
+      allow create: if signedIn() &&
+        request.resource.data.clientId == request.auth.uid &&
+        request.resource.data.status == 'pending' &&
+        request.resource.data.keys().hasOnly([
+          'clientId', 'invoiceId', 'amount', 'currency', 'method',
+          'reference', 'status', 'createdAt'
+        ]) &&
+        exists(/databases/$(database)/documents/invoices/$(request.resource.data.invoiceId)) &&
+        get(/databases/$(database)/documents/invoices/$(request.resource.data.invoiceId)).data.clientId == request.auth.uid;
+      allow get, list: if isAdmin() || (
+        signedIn() && resource.data.clientId == request.auth.uid
+      );
+      allow update, delete: if isAdmin();
+    }
+
+    match /messages/{messageId} {
+      allow create: if signedIn() &&
+        request.resource.data.senderId == request.auth.uid &&
+        request.resource.data.text is string &&
+        request.resource.data.text.size() <= 5000 &&
+        request.resource.data.participantIds is list &&
+        request.resource.data.participantIds.hasAny([request.auth.uid]);
+      allow get, list: if isAdmin() || (
+        signedIn() && resource.data.participantIds.hasAny([request.auth.uid])
+      );
+      allow update, delete: if isAdmin();
+    }
+
+    match /settings/public {
+      allow get: if true;
+      allow list: if false;
+      allow write: if isAdmin();
+    }
+
+    match /settings/{settingId} {
+      allow read, write: if isAdmin();
+    }
+
+    // Deny every collection not explicitly handled above.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
