@@ -1,0 +1,3 @@
+import { Link } from "react-router-dom";
+import SectionHeading from "../components/ui/SectionHeading.jsx";
+export default function ProjectRequest() { return <div className="page-shell container"><SectionHeading eyebrow="START A PROJECT" title="Tell us what you have in mind." text="The full secure project request workflow is planned for Phase 4. For now, contact the studio directly so we can discuss your requirements."/><div className="notice-panel"><h3>Project request intake is not active yet.</h3><p>No database or file upload service is connected in this phase. Please email your project details instead of entering sensitive information into this preview.</p><Link className="button" to="/contact">Contact TEZER</Link></div></div>; }
