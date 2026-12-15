@@ -6,10 +6,9 @@ import {
   sendEmailVerification, sendPasswordResetEmail, signInWithEmailAndPassword,
   signOut, updateProfile
 } from "firebase/auth";
-import { auth, firebaseConfigured, requireFirebase } from "../lib/firebase.js";
-import { ensureUserProfile } from "../lib/userProfiles.js";
-import { db } from "../lib/firebase.js";
 import { doc, setDoc, serverTimestamp } from "firebase/firestore";
+import { auth, db, firebaseConfigured, requireFirebase } from "../lib/firebase.js";
+import { ensureUserProfile } from "../lib/userProfiles.js";
 
 const AuthContext = createContext(null);
 
@@ -17,6 +16,12 @@ export function AuthProvider({ children }) {
   const [state, setState] = useState({
     user: null, profile: null, isAdmin: false, loading: Boolean(firebaseConfigured), error: ""
   });
+
+  const applyUserSession = useCallback(async (user) => {
+    const profile = await ensureUserProfile(user);
+    const token = await getIdTokenResult(user);
+    setState({ user, profile, isAdmin: token.claims.admin === true, loading: false, error: "" });
+  }, []);
 
   useEffect(() => {
     if (!auth) {
@@ -34,11 +39,7 @@ export function AuthProvider({ children }) {
 
       setState((current) => ({ ...current, loading: true, error: "" }));
       try {
-        const profile = await ensureUserProfile(user);
-        const token = await getIdTokenResult(user);
-        if (active) setState({
-          user, profile, isAdmin: token.claims.admin === true, loading: false, error: ""
-        });
+        await applyUserSession(user);
       } catch (error) {
         if (active) setState({
           user, profile: null, isAdmin: false, loading: false,
@@ -51,12 +52,14 @@ export function AuthProvider({ children }) {
       active = false;
       unsubscribe();
     };
-  }, []);
+  }, [applyUserSession]);
 
   const signIn = useCallback(async (email, password) => {
     requireFirebase();
-    return signInWithEmailAndPassword(auth, email.trim(), password);
-  }, []);
+    const credential = await signInWithEmailAndPassword(auth, email.trim(), password);
+    await applyUserSession(credential.user);
+    return credential;
+  }, [applyUserSession]);
 
   const signUp = useCallback(async ({ displayName, email, password }) => {
     requireFirebase();
@@ -75,8 +78,9 @@ export function AuthProvider({ children }) {
     }, { merge: true });
 
     await sendEmailVerification(credential.user);
+    await applyUserSession(credential.user);
     return credential;
-  }, []);
+  }, [applyUserSession]);
 
   const signOutUser = useCallback(async () => {
     requireFirebase();
