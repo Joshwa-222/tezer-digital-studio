@@ -1,0 +1,3 @@
+import { Link } from "react-router-dom";
+import SectionHeading from "../components/ui/SectionHeading.jsx";
+export default function Register() { return <div className="page-shell container narrow-page"><SectionHeading eyebrow="CLIENT AREA" title="Create your client account" text="Account registration will be implemented with secure Firebase Authentication in Phase 2."/><div className="notice-panel"><p>Registration is not active yet. You can still contact the studio to discuss a project.</p><Link to="/contact" className="text-link">Contact TEZER →</Link></div></div>; }
