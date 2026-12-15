@@ -12,7 +12,7 @@ const config = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
 
-const requiredConfig = ["apiKey", "authDomain", "projectId", "appId"];
+const requiredConfig = ["apiKey", "authDomain", "projectId", "storageBucket", "appId"];
 export const firebaseConfigured = requiredConfig.every((key) => Boolean(config[key]));
 
 export const firebaseApp = firebaseConfigured
