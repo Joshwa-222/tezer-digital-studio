@@ -1,0 +1,2 @@
+import SectionHeading from "../components/ui/SectionHeading.jsx";
+export default function Privacy() { return <div className="page-shell container"><SectionHeading eyebrow="POLICIES" title="Privacy information" text="This page will describe how TEZER collects, uses, stores, and protects customer information."/><div className="notice-panel"><h3>Policy publication pending</h3><p>This is a placeholder, not a published privacy policy. A complete policy must be reviewed and finalized before collecting personal information through the website.</p></div></div>; }
