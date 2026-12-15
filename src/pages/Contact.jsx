@@ -1,0 +1,4 @@
+import { Link } from "react-router-dom";
+import { Mail, MapPin, ArrowUpRight } from "lucide-react";
+import SectionHeading from "../components/ui/SectionHeading.jsx";
+export default function Contact() { return <div className="page-shell container"><SectionHeading eyebrow="GET IN TOUCH" title="Let's talk about what you're building." text="Tell us about your business, idea, or digital challenge. We'll work out the best next step."/><div className="contact-grid"><a href="mailto:hello@tezer.studio" className="contact-card"><Mail/><span className="eyebrow">EMAIL</span><strong>hello@tezer.studio</strong></a><div className="contact-card"><MapPin/><span className="eyebrow">LOCATION</span><strong>Ethiopia</strong></div></div><Link className="button" to="/request-project">Start a project <ArrowUpRight size={17}/></Link></div>; }
