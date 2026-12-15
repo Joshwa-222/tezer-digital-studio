@@ -7,3 +7,4 @@ dist/
 *.log
 .vscode/
 .idea/
+\n# Firebase Admin credentials (never commit)\nservice-account*.json\n*-firebase-adminsdk-*.json\n
