@@ -1,0 +1,3 @@
+import { Link } from "react-router-dom";
+import SectionHeading from "../components/ui/SectionHeading.jsx";
+export default function Login() { return <div className="page-shell container narrow-page"><SectionHeading eyebrow="CLIENT AREA" title="Client login" text="Secure account access will be enabled after Firebase Authentication is configured in Phase 2."/><div className="notice-panel"><p>Sign-in is not active in this foundation release.</p><Link to="/contact" className="text-link">Need help? Contact us →</Link></div></div>; }
