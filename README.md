@@ -40,3 +40,45 @@ Fill in the Firebase values in `.env` before enabling Firebase-backed features. 
 - [ ] Phase 10: deployment and production verification
 
 The checklist is a roadmap, not a claim that unchecked features are implemented.
+
+
+## Firebase setup (Phase 2)
+
+1. Create a Firebase project at https://console.firebase.google.com/.
+2. Register a Web App in Project settings and copy its web configuration into a local `.env` file based on `.env.example`.
+3. In Authentication > Sign-in method, enable **Email/Password**.
+4. Create a Cloud Firestore database.
+5. Create a Firebase Storage bucket.
+6. Install dependencies and start the app:
+
+```bash
+npm install
+npm run dev
+```
+
+7. Before using real accounts, deploy the security rules:
+
+```bash
+npx firebase-tools login
+npx firebase-tools use --add
+npm run firebase:deploy:rules
+```
+
+Choose the Firebase project you created when prompted. The selected project alias is stored in the local `.firebaserc`; do not commit a private key or service-account file.
+
+### Firebase environment variables
+
+Copy the values from the Firebase Web App config into `.env`:
+
+- `VITE_FIREBASE_API_KEY`
+- `VITE_FIREBASE_AUTH_DOMAIN`
+- `VITE_FIREBASE_PROJECT_ID`
+- `VITE_FIREBASE_STORAGE_BUCKET`
+- `VITE_FIREBASE_MESSAGING_SENDER_ID`
+- `VITE_FIREBASE_APP_ID`
+
+These are client-side Firebase configuration values. Never put a Firebase Admin SDK private key in a `VITE_*` variable.
+
+### Admin account
+
+Read [ADMIN_ACCESS.md](./ADMIN_ACCESS.md) before assigning administrator access. The trusted Admin SDK script requires a service-account JSON kept outside this repository.
