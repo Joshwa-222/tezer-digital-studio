@@ -1,0 +1,4 @@
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
+import SectionHeading from "../components/ui/SectionHeading.jsx";
+export default function Pricing() { return <div className="page-shell container"><SectionHeading eyebrow="CLEAR PROJECT SCOPING" title="Pricing shaped around the work." text="Project cost depends on scope, functionality, content, integrations, and delivery timeline. We provide a quote after understanding your requirements."/><div className="pricing-panel"><div><span className="eyebrow">NO ONE-SIZE-FITS-ALL PRICING</span><h3>Start with a conversation.</h3><p>Share what you need and we'll review the scope before proposing a price and delivery plan.</p></div><Link className="button" to="/request-project">Request a quote <ArrowUpRight size={17}/></Link></div></div>; }
