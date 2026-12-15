@@ -1,0 +1,2 @@
+import SectionHeading from "../components/ui/SectionHeading.jsx";
+export default function Terms() { return <div className="page-shell container"><SectionHeading eyebrow="POLICIES" title="Terms of service" text="This page will explain the terms governing use of TEZER DIGITAL STUDIO services and website."/><div className="notice-panel"><h3>Terms publication pending</h3><p>This is a placeholder, not an active legal agreement. Final terms should be reviewed and published before accepting paid orders through the platform.</p></div></div>; }
